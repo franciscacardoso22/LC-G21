@@ -1,0 +1,186 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.1",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "54a835e80ca535cbc2b6c2bd8dcb1f8e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "6c06f0ae3f7060c7412f4abbea3230fc",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"trabalho-pratico-23-verificacao-de-sistemas-de-transicao-sfots\">Trabalho Pr\u00e1tico 2.3 : Verifica\u00e7\u00e3o de Sistemas de Transi\u00e7\u00e3o (SFOTS)</h1>\n<span class=\"paragraph\"><strong>Catarina Rodrigues (a111491)</strong>\n<strong>Francisca Cardoso (a112105)</strong></span>\n<h2 id=\"1-introducao-e-modelacao-do-problema\">1. Introdu\u00e7\u00e3o e Modela\u00e7\u00e3o do Problema</h2>\n<span class=\"paragraph\">Este projeto foca-se na modela\u00e7\u00e3o matem\u00e1tica e verifica\u00e7\u00e3o formal de um algoritmo atrav\u00e9s de um <em>Safety First-Order Transition System</em> (SFOTS). O objetivo \u00e9 provar propriedades cruciais do programa, nomeadamente a sua <strong>Corre\u00e7\u00e3o</strong>, <strong>Seguran\u00e7a</strong> e <strong>Termina\u00e7\u00e3o</strong>, recorrendo ao <em>solver</em> Z3 (SMT). O enunciado sugere t\u00e9cnicas de <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o, as quais foram implementadas adotando <marimo-tex class=\"arithmatex\">||(k = 2||)</marimo-tex> nas al\u00edneas b) e c), enquanto na termina\u00e7\u00e3o (d)) se recorreu a uma fun\u00e7\u00e3o de ranking (variante <marimo-tex class=\"arithmatex\">||(\\mu||)</marimo-tex>).</span>\n<span class=\"paragraph\">Para evitar a explos\u00e3o de complexidade computacional comum em aritm\u00e9tica n\u00e3o linear nos <em>solvers</em> SMT, o modelo foi otimizado atrav\u00e9s da redu\u00e7\u00e3o das vari\u00e1veis de dados para vetores de 8 bits (<marimo-tex class=\"arithmatex\">||(n=8||)</marimo-tex>) e da substitui\u00e7\u00e3o de opera\u00e7\u00f5es pesadas pelas suas equivalentes <em>bitwise</em> (<code>LShR</code> e <code>&amp; 1</code>).</span>\n<h2 id=\"2-definicao-do-modelo-e-relacao-de-transicao\">2. Defini\u00e7\u00e3o do Modelo e Rela\u00e7\u00e3o de Transi\u00e7\u00e3o</h2>\n<span class=\"paragraph\">As vari\u00e1veis do sistema foram mapeadas para <code>z3.BitVec</code>e a Rela\u00e7\u00e3o de Transi\u00e7\u00e3o (<code>Trans</code>) foi estruturada unindo as arestas do <em>Control Flow Graph</em> (CFG). Os nodos representam os estados l\u00f3gicos (<code>pc</code>) e as arestas mapeiam as transi\u00e7\u00f5es entre estados.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "1d7708f05f840bc1ad82856ba59f972a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "1981ffe476efa9e4842faa9e039c91b0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "008fb6d3bcd07379bb7a37abb0ed5b8b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"3-alinea-b-correcao-k-inducao\">3. Al\u00ednea b): Corre\u00e7\u00e3o (<marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o)</h2>\n<span class=\"paragraph\">O objetivo principal desta fase \u00e9 provar que a equa\u00e7\u00e3o matem\u00e1tica da multiplica\u00e7\u00e3o original (<marimo-tex class=\"arithmatex\">||(x \\cdot y + z = a \\cdot b||)</marimo-tex>) \u00e9 autopreservada ao longo da execu\u00e7\u00e3o.</span>\n<span class=\"paragraph\">Atrav\u00e9s do motor de <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o com <marimo-tex class=\"arithmatex\">||(k=2||)</marimo-tex>, avaliaram-se os casos base e o passo indutivo. Para suprimir falsos contraexemplos decorrentes da perda de contexto do <em>solver</em>, aplicou-se um invariante fortalecido, garantindo que a paridade de <marimo-tex class=\"arithmatex\">||(y||)</marimo-tex> \u00e9 obrigatoriamente par no nodo 2 (<code>pc == 2 -&gt; (y &amp; 1) == 0</code>).</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "8b4b5bf9d6e0f07fc17abca84e4b2281",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Al\u00ednea b), k = 2: {'base j=0': unsat, 'base j=1': unsat, 'passo': unsat}\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Xref",
+      "code_hash": "ea28befd9f0a17a9fcc15229c750e37b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"4-alinea-c-seguranca-invariante-fortalecido-e-overflows\">4. Al\u00ednea c): Seguran\u00e7a (Invariante Fortalecido e Overflows)</h2>\n<span class=\"paragraph\">A prova de seguran\u00e7a garante que o programa nunca atinge o nodo de erro (<code>pc = 5</code>). Dado o limite de arquitetura dos vetores (<marimo-tex class=\"arithmatex\">||(n = 8||)</marimo-tex>), limitou-se o espa\u00e7o de <em>inputs</em> <marimo-tex class=\"arithmatex\">||(a||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(b||)</marimo-tex> a <marimo-tex class=\"arithmatex\">||(n/2||)</marimo-tex> bits (<code>Hyp</code>).</span>\n<span class=\"paragraph\">Para garantir o rigor formal sob <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o (<marimo-tex class=\"arithmatex\">||(k=2||)</marimo-tex>), adotaram-se duas t\u00e9cnicas fundamentais:</span>\n<ol>\n<li><strong>Extens\u00e3o de Bits (<code>ZeroExt</code>):</strong> A igualdade \u00e9 verificada em largura expandida (sem <em>wrap-around</em> de 8 bits), garantindo que a prova reflete o racioc\u00ednio matem\u00e1tico sobre inteiros e n\u00e3o apenas sobre a representa\u00e7\u00e3o finita.</li>\n<li><strong>Garantia Anti-Nulos:</strong> O invariante reflete explicitamente que <code>pc = 2</code> e <code>pc = 3</code> s\u00f3 s\u00e3o atingidos com <marimo-tex class=\"arithmatex\">||(y \\neq 0||)</marimo-tex>, devido \u00e0s guardas das transi\u00e7\u00f5es de <code>skip-&gt;left</code> e <code>skip-&gt;right</code>.</li>\n</ol></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "09862edac23deabcd1c3b31bee81b68a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Al\u00ednea c), k = 2: {'base j=0': unsat, 'base j=1': unsat, 'passo': unsat}\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "47b6f4660dc0f79d6632141cbce470fb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"5-alinea-d-terminacao-variante-mu-passo-unico\">5. Al\u00ednea d): Termina\u00e7\u00e3o (Variante <marimo-tex class=\"arithmatex\">||(\\mu||)</marimo-tex> / Passo \u00danico)</h2>\n<span class=\"paragraph\">A prova de termina\u00e7\u00e3o recorre a uma fun\u00e7\u00e3o de ranking (e n\u00e3o <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o), definindo uma variante matem\u00e1tica <marimo-tex class=\"arithmatex\">||(\\mu||)</marimo-tex> que decresce estritamente em cada transi\u00e7\u00e3o v\u00e1lida dentro do ciclo.</span>\n<span class=\"paragraph\">Uma indu\u00e7\u00e3o de 1 passo (<marimo-tex class=\"arithmatex\">||(k=1||)</marimo-tex>) falharia porque <marimo-tex class=\"arithmatex\">||(y||)</marimo-tex> n\u00e3o decresce na transi\u00e7\u00e3o estrita de <code>skip-&gt;left</code>. Para contornar isto de forma independente de hip\u00f3teses de <em>overflow</em> inicial (<code>Hyp</code>), isolou-se uma <strong>Guarda Estrutural</strong> (<code>Guard</code>) baseada apenas no <code>pc</code> e em <marimo-tex class=\"arithmatex\">||(y||)</marimo-tex>. Adotou-se a variante ponderada <marimo-tex class=\"arithmatex\">||(\\mu = 2y + [pc = 1]||)</marimo-tex>, onde a <em>flag</em> assegura o decr\u00e9scimo em passo \u00fanico.</span>\n<span class=\"paragraph\">O argumento de termina\u00e7\u00e3o completa sustenta-se em duas propriedades:</span>\n<ol>\n<li><strong>Bem-fundamento:</strong> <marimo-tex class=\"arithmatex\">||(\\mu \\ge 0||)</marimo-tex> \u00e9 um n\u00famero natural, tornando imposs\u00edvel a exist\u00eancia de sequ\u00eancias infinitas estritamente decrescentes.</li>\n<li><strong>Totalidade:</strong> O sistema n\u00e3o entra em <em>deadlock</em>, pois de cada estado do ciclo existe sempre uma transi\u00e7\u00e3o de sa\u00edda v\u00e1lida.</li>\n</ol></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "ed74464ddb98cb1f17cfbd6c841b2017",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Al\u00ednea d) - Guard preservado: unsat\nAl\u00ednea d) - \u03bc decresce: unsat\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "23b816061738e816df600534d2f19751",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"6-conclusao\">6. Conclus\u00e3o</h2>\n<span class=\"paragraph\">A constru\u00e7\u00e3o deste SFOTS validou com sucesso a corre\u00e7\u00e3o, seguran\u00e7a e termina\u00e7\u00e3o do algoritmo. O desenvolvimento de um motor de <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o gen\u00e9rico (<marimo-tex class=\"arithmatex\">||(k=2||)</marimo-tex>) nas al\u00edneas 1.1 e 1.2, em conjuga\u00e7\u00e3o com a fun\u00e7\u00e3o de ranking na al\u00ednea 1.3, permitiu obter verifica\u00e7\u00f5es SMT rigorosas.</span>\n<span class=\"paragraph\">Deve notar-se que estas conclus\u00f5es aplicam-se estritamente \u00e0 inst\u00e2ncia com <marimo-tex class=\"arithmatex\">||(n = 8||)</marimo-tex> testada computacionalmente, constituindo uma verifica\u00e7\u00e3o exaustiva para este espa\u00e7o de estados e n\u00e3o uma demonstra\u00e7\u00e3o matem\u00e1tica gen\u00e9rica para qualquer tamanho de vetor.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "5ba723556e3e8a007e66f5372e36ee64",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"7-declaracao-de-llm\">7. Declara\u00e7\u00e3o de LLM</h2>\n<span class=\"paragraph\">Na elabora\u00e7\u00e3o deste projeto utilizei o assistente de IA Gemini (modelo 3.1 Pro) com os seguintes objetivos:</span>\n<ol>\n<li>Discuss\u00e3o te\u00f3rica sobre a efici\u00eancia de <em>solvers</em> SMT perante aritm\u00e9tica n\u00e3o-linear, validando a decis\u00e3o de otimizar a escala do modelo para vetores de 8 bits e utilizar opera\u00e7\u00f5es <em>bitwise</em>.</li>\n<li>Debate conceptual sobre falhas de contexto na <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o, suportando a necessidade matem\u00e1tica de fortalecimento dos invariantes l\u00f3gicos para eliminar falsos contraexemplos (como a paridade da vari\u00e1vel <marimo-tex class=\"arithmatex\">||(y||)</marimo-tex>).</li>\n<li>Valida\u00e7\u00e3o te\u00f3rica das abstra\u00e7\u00f5es adotadas na prova de seguran\u00e7a (extens\u00e3o tempor\u00e1ria de bits com <code>ZeroExt</code> para bloquear falsos <em>overflows</em>) e na prova de termina\u00e7\u00e3o (constru\u00e7\u00e3o da variante ponderada <marimo-tex class=\"arithmatex\">||(\\mu||)</marimo-tex>).</li>\n</ol>\n<span class=\"paragraph\">Para efeitos de avalia\u00e7\u00e3o, o di\u00e1logo te\u00f3rico correspondente encontra-se dispon\u00edvel no seguinte link: [<a href=\"https://share.gemini.google/dvJl1Ju2PJTt\" rel=\"noopener noreferrer\" target=\"_blank\">https://share.gemini.google/dvJl1Ju2PJTt</a>]</span></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}
