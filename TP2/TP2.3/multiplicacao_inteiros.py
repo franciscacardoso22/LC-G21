@@ -379,7 +379,7 @@ def _(Pc_next_ok, Pc_ok, Trans, n, pc, pc_next, y, y_next, z3):
 def _(mo):
     mo.md(r"""
     ## 6. Conclusão
-    A construção deste SFOTS validou com sucesso a correção, segurança e terminação do algoritmo. O desenvolvimento de um motor de $k$-indução genérico ($k=2$) nas alíneas 1.1 e 1.2, em conjugação com a função de ranking na alínea 1.3, permitiu obter verificações SMT rigorosas.
+    A construção deste SFOTS validou com sucesso a correção, segurança e terminação do algoritmo. O desenvolvimento de um motor de $k$-indução genérico ($k=2$) nas alíneas b) e c), em conjugação com a função de ranking na alínea d), permitiu obter verificações SMT rigorosas.
 
     Deve notar-se que estas conclusões aplicam-se estritamente à instância com $n = 8$ testada computacionalmente, constituindo uma verificação exaustiva para este espaço de estados e não uma demonstração matemática genérica para qualquer tamanho de vetor.
     """)
